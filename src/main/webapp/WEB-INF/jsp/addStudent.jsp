@@ -9,7 +9,7 @@
     </head>
     <body>
         <c:if test="${addBookSuccess}">
-            <div>Successfully added Book with ISBN: ${savedBook.isbn}</div>
+            <div>Successfully added Book with ISBN: <c:out value="${savedBook.isbn}"/></div>
         </c:if>
          <c:if test="${addfalsemessage}">
             <div>You have borrowed List of 2. Kindly return </div>
@@ -26,7 +26,7 @@
           
            	 <c:forEach items="${books}" var="book">
                          <tr>
-                        <td><option value="${book.id}" >${book.bName}</option></td>
+                        <td><option value="${book.id}" ><c:out value="${book.bName}"/></option></td>
                         
                     	</tr>
                         </c:forEach>

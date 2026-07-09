@@ -7,7 +7,7 @@
     </head>
     <body>
         <c:if test="${addBookSuccess}">
-            <div>Successfully added Book with ISBN: ${savedBook.isbn}</div>
+            <div>Successfully added Book with ISBN: <c:out value="${savedBook.isbn}"/></div>
         </c:if>
     
         <c:url var="add_book_url" value="/addBook"/>
