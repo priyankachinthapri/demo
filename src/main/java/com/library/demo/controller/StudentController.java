@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -20,6 +22,8 @@ import com.library.demo.service.StudentService;
 
 @Controller
 public class StudentController {
+	private static final Logger log = LoggerFactory.getLogger(StudentController.class);
+
 	@Autowired
 	StudentService studentService;
 	@Autowired
@@ -39,29 +43,28 @@ public class StudentController {
 	  @PostMapping("/addStudent")
 	    public String addBook(Student student,Model model) {
 		  Optional<Book> optionslbook=bookService.getBookById(student.getBid());
-		 
-		  
-	        
+		  if(!optionslbook.isPresent()) {
+			  log.warn("Cannot add student: selected book with id {} does not exist", student.getBid());
+			  model.addAttribute("bookNotFound", true);
+			  return "addStudent";
+		  }
+
 	        List<Borrow> borrowList = borrowService.getBorrowList(student.getId());
 	        if(borrowList.size()>0) {
 	        	 model.addAttribute("addfalsemessage", true);
 	        }else {
-	        	 Borrow borrow=new Borrow();
+	        	 Book book=optionslbook.get();
 	        	 Student addStudent = studentService.addStudent(student);
 	 	        model.addAttribute("savedStudent", addStudent);
-	 	      
-	 	       Book book=optionslbook.isPresent()? optionslbook.get():null;
-	 	       if(book!=null) {
-	 	    	  bookService.deleteBook(student.getBid());
-	 	    	  student.setbName(book.getbName());
-	 	       }
-	 	      if(addStudent!=null) {
-	 	    	 borrow.setBid(addStudent.getBid());
-		 	        borrow.setSid(addStudent.getId());
-		 	       borrowService.updateBorrowList(borrow);
-		 	       
-	 	      }
-	 	       
+
+	 	       bookService.deleteBook(student.getBid());
+	 	       student.setbName(book.getbName());
+
+	 	       Borrow borrow=new Borrow();
+	 	       borrow.setBid(addStudent.getBid());
+	 	       borrow.setSid(addStudent.getId());
+	 	       borrowService.updateBorrowList(borrow);
+
 	 	       model.addAttribute("addStudentSuccess", true);
 	        }
 	       

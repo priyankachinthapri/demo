@@ -17,6 +17,9 @@
          <c:if test="${addemptyBook}">
             <div>Books in library is empty . Please add Books </div>
         </c:if>
+         <c:if test="${bookNotFound}">
+            <div>Selected book is not available. Student was not added. </div>
+        </c:if>
     
         <c:url var="add_book_url" value="/addStudent"/>
         <form:form action="${add_book_url}" method="post" modelAttribute="student">
