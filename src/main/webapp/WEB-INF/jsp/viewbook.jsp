@@ -18,9 +18,9 @@
             <tbody>
                 <c:forEach items="${books}" var="book">
                     <tr>
-                        <td>${book.isbn}</td>
-                        <td>${book.bName}</td>
-                        <td>${book.author}</td>
+                        <td><c:out value="${book.isbn}"/></td>
+                        <td><c:out value="${book.bName}"/></td>
+                        <td><c:out value="${book.author}"/></td>
                     </tr>
                 </c:forEach>
             </tbody>

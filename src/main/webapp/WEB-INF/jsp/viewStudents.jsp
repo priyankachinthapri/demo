@@ -19,9 +19,9 @@
             <tbody>
                 <c:forEach items="${students}" var="student">
                     <tr>
-                        <td>${student.sName}</td>
+                        <td><c:out value="${student.sName}"/></td>
                         
-                         <td>${student.bName}</td>
+                         <td><c:out value="${student.bName}"/></td>
                     </tr>
                 </c:forEach>
                
